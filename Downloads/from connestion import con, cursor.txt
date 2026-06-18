@@ -1,0 +1,3060 @@
+from connestion import con, cursor
+import customtkinter as ctk
+from tkinter import messagebox
+
+ctk.set_appearance_mode("dark")
+ctk.set_default_color_theme("blue")
+
+root = ctk.CTk()
+root.title("College Management System")
+root.geometry("1200x700+150+50")
+root.configure(fg_color="#0F172A")
+
+import subprocess
+def insert_collage():
+
+    insert_win = ctk.CTkToplevel(root)
+    insert_win.title("Insert College")
+    insert_win.geometry("500x500")
+
+    ctk.CTkLabel(
+        insert_win,
+        text="🏫 Insert College",
+        font=("Segoe UI", 22, "bold")
+    ).pack(pady=20)
+
+    name_entry = ctk.CTkEntry(
+        insert_win,
+        width=300,
+        placeholder_text="College Name"
+    )
+    name_entry.pack(pady=10)
+
+    address_entry = ctk.CTkEntry(
+        insert_win,
+        width=300,
+        placeholder_text="College Address"
+    )
+    address_entry.pack(pady=10)
+
+    mobile_entry = ctk.CTkEntry(
+        insert_win,
+        width=300,
+        placeholder_text="Mobile Number"
+    )
+    mobile_entry.pack(pady=10)
+
+    gmail_entry = ctk.CTkEntry(
+        insert_win,
+        width=300,
+        placeholder_text="College Gmail"
+    )
+    gmail_entry.pack(pady=10)
+
+    def save_data():
+
+        query = """
+        INSERT INTO collage
+        (collage_name, collage_address, mo_no, co_gmail)
+        VALUES (%s,%s,%s,%s)
+        """
+
+        values = (
+            name_entry.get(),
+            address_entry.get(),
+            mobile_entry.get(),
+            gmail_entry.get()
+        )
+
+        cursor.execute(query, values)
+        con.commit()
+
+        messagebox.showinfo(
+        "Success",
+        "College Added Successfully"
+        )
+
+    ctk.CTkButton(
+        insert_win,
+        text="SAVE",
+        width=200,
+        command=save_data
+    ).pack(pady=20)
+
+def show_collage():
+
+    show_win = ctk.CTkToplevel(root)
+    show_win.title("Show College")
+    show_win.geometry("700x500")
+
+    textbox = ctk.CTkTextbox(
+        show_win,
+        width=650,
+        height=400
+    )
+    textbox.pack(pady=20)
+
+    query = "SELECT * FROM collage"
+
+    cursor.execute(query)
+
+    data = cursor.fetchall()
+
+    for row in data:
+        textbox.insert("end", str(row) + "\n")
+
+def update_collage():
+
+    update_win = ctk.CTkToplevel(root)
+    update_win.title("Update College")
+    update_win.geometry("500x500")
+
+    ctk.CTkLabel(
+        update_win,
+        text="✏️ Update College",
+        font=("Segoe UI", 22, "bold")
+    ).pack(pady=20)
+
+    old_name = ctk.CTkEntry(
+        update_win,
+        width=300,
+        placeholder_text="College Name"
+    )
+    old_name.pack(pady=10)
+
+    field = ctk.CTkEntry(
+        update_win,
+        width=300,
+        placeholder_text="Field (collage_name, collage_address, mo_no, co_gmail)"
+    )
+    field.pack(pady=10)
+
+    new_value = ctk.CTkEntry(
+        update_win,
+        width=300,
+        placeholder_text="New Value"
+    )
+    new_value.pack(pady=10)
+
+    def save_update():
+
+        query = f"UPDATE collage SET {field.get()}=%s WHERE collage_name=%s"
+
+        cursor.execute(
+            query,
+            (new_value.get(), old_name.get())
+        )
+
+        con.commit()
+
+        messagebox.showinfo(
+        "Success",
+        "College Updated Successfully"
+        )
+
+    ctk.CTkButton(
+        update_win,
+        text="UPDATE",
+        width=200,
+        command=save_update
+    ).pack(pady=20)
+
+def delete_collage():
+
+    delete_win = ctk.CTkToplevel(root)
+    delete_win.title("Delete College")
+    delete_win.geometry("500x350")
+
+    ctk.CTkLabel(
+        delete_win,
+        text="🗑️ Delete College",
+        font=("Segoe UI", 22, "bold")
+    ).pack(pady=20)
+
+    name_entry = ctk.CTkEntry(
+        delete_win,
+        width=300,
+        placeholder_text="College Name"
+    )
+    name_entry.pack(pady=20)
+
+    def remove_data():
+
+        query = "DELETE FROM collage WHERE collage_name=%s"
+
+        cursor.execute(
+            query,
+            (name_entry.get(),)
+        )
+
+        con.commit()
+
+        messagebox.showinfo(
+        "Success",
+        "College Deleted Successfully"
+    )
+
+    ctk.CTkButton(
+        delete_win,
+        text="DELETE",
+        width=200,
+        fg_color="red",
+        command=remove_data
+    ).pack(pady=20)
+
+def open_college():
+
+    win = ctk.CTkToplevel(root)
+    win.title("College Management")
+    win.geometry("700x500")
+
+    ctk.CTkLabel(
+        win,
+        text="🏫 College Management",
+        font=("Segoe UI", 25, "bold")
+    ).pack(pady=20)
+
+    ctk.CTkButton(
+        win,
+        text="Insert",
+        command=insert_collage
+    ).pack(pady=10)
+
+    ctk.CTkButton(
+        win,
+        text="Show",
+        command=show_collage
+    ).pack(pady=10)
+
+    ctk.CTkButton(
+        win,
+        text="Update",
+        command=update_collage
+    ).pack(pady=10)
+
+    ctk.CTkButton(
+        win,
+        text="Delete",
+        command=delete_collage
+    ).pack(pady=10)
+
+
+    
+def insert_department():
+
+    insert_win = ctk.CTkToplevel(root)
+    insert_win.title("Insert Department")
+    insert_win.geometry("500x450")
+
+    ctk.CTkLabel(
+        insert_win,
+        text="🏢 Insert Department",
+        font=("Segoe UI", 22, "bold")
+    ).pack(pady=20)
+
+    dept_entry = ctk.CTkEntry(
+        insert_win,
+        width=300,
+        placeholder_text="Department Name"
+    )
+    dept_entry.pack(pady=10)
+
+    hod_entry = ctk.CTkEntry(
+        insert_win,
+        width=300,
+        placeholder_text="HOD Name"
+    )
+    hod_entry.pack(pady=10)
+
+    college_entry = ctk.CTkEntry(
+        insert_win,
+        width=300,
+        placeholder_text="College ID"
+    )
+    college_entry.pack(pady=10)
+
+    def save_data():
+
+        query = """
+        INSERT INTO Department
+        (dept_name, hod_name, collage_id)
+        VALUES (%s,%s,%s)
+        """
+
+        values = (
+            dept_entry.get(),
+            hod_entry.get(),
+            college_entry.get()
+        )
+
+        cursor.execute(query, values)
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Department Added Successfully"
+        )
+
+    ctk.CTkButton(
+        insert_win,
+        text="SAVE",
+        width=200,
+        command=save_data
+    ).pack(pady=20)
+
+
+def show_department():
+
+    show_win = ctk.CTkToplevel(root)
+    show_win.title("Show Department")
+    show_win.geometry("700x500")
+
+    textbox = ctk.CTkTextbox(
+        show_win,
+        width=650,
+        height=400
+    )
+    textbox.pack(pady=20)
+
+    query = "SELECT * FROM Department"
+
+    cursor.execute(query)
+
+    data = cursor.fetchall()
+
+    for row in data:
+        textbox.insert("end", str(row) + "\n")
+
+
+def update_department():
+
+    update_win = ctk.CTkToplevel(root)
+    update_win.title("Update Department")
+    update_win.geometry("500x450")
+
+    ctk.CTkLabel(
+        update_win,
+        text="✏️ Update Department",
+        font=("Segoe UI", 22, "bold")
+    ).pack(pady=20)
+
+    old_name = ctk.CTkEntry(
+        update_win,
+        width=300,
+        placeholder_text="Department Name"
+    )
+    old_name.pack(pady=10)
+
+    field = ctk.CTkEntry(
+        update_win,
+        width=300,
+        placeholder_text="Field (dept_name, hod_name, collage_id)"
+    )
+    field.pack(pady=10)
+
+    new_value = ctk.CTkEntry(
+        update_win,
+        width=300,
+        placeholder_text="New Value"
+    )
+    new_value.pack(pady=10)
+
+    def save_update():
+
+        query = f"UPDATE Department SET {field.get()}=%s WHERE dept_name=%s"
+
+        cursor.execute(
+            query,
+            (new_value.get(), old_name.get())
+        )
+
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Department Updated Successfully"
+        )
+
+    ctk.CTkButton(
+        update_win,
+        text="UPDATE",
+        width=200,
+        command=save_update
+    ).pack(pady=20)
+
+
+def delete_department():
+
+    delete_win = ctk.CTkToplevel(root)
+    delete_win.title("Delete Department")
+    delete_win.geometry("500x350")
+
+    ctk.CTkLabel(
+        delete_win,
+        text="🗑️ Delete Department",
+        font=("Segoe UI", 22, "bold")
+    ).pack(pady=20)
+
+    dept_entry = ctk.CTkEntry(
+        delete_win,
+        width=300,
+        placeholder_text="Department Name"
+    )
+    dept_entry.pack(pady=20)
+
+    def remove_data():
+
+        query = "DELETE FROM Department WHERE dept_name=%s"
+
+        cursor.execute(
+            query,
+            (dept_entry.get(),)
+        )
+
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Department Deleted Successfully"
+        )
+
+    ctk.CTkButton(
+        delete_win,
+        text="DELETE",
+        width=200,
+        fg_color="red",
+        command=remove_data
+    ).pack(pady=20)
+
+
+def open_department():
+
+    win = ctk.CTkToplevel(root)
+    win.title("Department Management")
+    win.geometry("700x500")
+
+    ctk.CTkLabel(
+        win,
+        text="🏢 Department Management",
+        font=("Segoe UI", 25, "bold")
+    ).pack(pady=20)
+
+    ctk.CTkButton(
+        win,
+        text="Insert",
+        command=insert_department
+    ).pack(pady=10)
+
+    ctk.CTkButton(
+        win,
+        text="Show",
+        command=show_department
+    ).pack(pady=10)
+
+    ctk.CTkButton(
+        win,
+        text="Update",
+        command=update_department
+    ).pack(pady=10)
+
+    ctk.CTkButton(
+        win,
+        text="Delete",
+        command=delete_department
+    ).pack(pady=10)
+
+def insert_course():
+
+    insert_win = ctk.CTkToplevel(root)
+    insert_win.title("Insert Course")
+    insert_win.geometry("650x650")
+    insert_win.configure(fg_color="#111827") 
+
+    ctk.CTkLabel(
+        insert_win,
+        text="📚 INSERT COURSE",
+        font=("Segoe UI", 30, "bold"),
+        text_color="#00E5FF"
+    ).pack(pady=20)
+
+    course_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Course Name"
+    )
+    course_entry.pack(pady=10)
+
+    duration_entry = ctk.CTkEntry(
+        insert_win,
+        width=300,
+        placeholder_text="Duration"
+    )
+    duration_entry.pack(pady=10)
+
+    fees_entry = ctk.CTkEntry(
+        insert_win,
+        width=300,
+        placeholder_text="Fees"
+    )
+    fees_entry.pack(pady=10)
+
+    dept_entry = ctk.CTkEntry(
+        insert_win,
+        width=300,
+        placeholder_text="Department ID"
+    )
+    dept_entry.pack(pady=10)
+
+    def save_data():
+
+        query = """
+        INSERT INTO Course
+        (course_name, Duration, fees, dept_id)
+        VALUES (%s,%s,%s,%s)
+        """
+
+        values = (
+            course_entry.get(),
+            duration_entry.get(),
+            fees_entry.get(),
+            dept_entry.get()
+        )
+
+        cursor.execute(query, values)
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Course Added Successfully"
+        )
+
+    ctk.CTkButton(
+    insert_win,
+    text="💾 SAVE COURSE",
+    width=260,
+    height=55,
+    corner_radius=25,
+    fg_color="#00C853",
+    hover_color="#00E676",
+    font=("Segoe UI", 16, "bold"),
+    command=save_data
+    ).pack(pady=25)
+
+
+def show_course():
+
+    show_win = ctk.CTkToplevel(root)
+    show_win.title("Show Course")
+    show_win.geometry("700x500")
+
+    textbox = ctk.CTkTextbox(
+        show_win,
+        width=650,
+        height=400
+    )
+    textbox.pack(pady=20)
+
+    query = "SELECT * FROM Course"
+
+    cursor.execute(query)
+
+    data = cursor.fetchall()
+
+    for row in data:
+        textbox.insert("end", str(row) + "\n")
+
+
+def update_course():
+
+    update_win = ctk.CTkToplevel(root)
+    update_win.title("Update Course")
+    update_win.geometry("500x500")
+
+    ctk.CTkLabel(
+        update_win,
+        text="✏️ Update Course",
+        font=("Segoe UI", 22, "bold")
+    ).pack(pady=20)
+
+    old_name = ctk.CTkEntry(
+        update_win,
+        width=300,
+        placeholder_text="Course Name"
+    )
+    old_name.pack(pady=10)
+
+    field = ctk.CTkEntry(
+        update_win,
+        width=300,
+        placeholder_text="Field (course_name, Duration, fees, dept_id)"
+    )
+    field.pack(pady=10)
+
+    new_value = ctk.CTkEntry(
+        update_win,
+        width=300,
+        placeholder_text="New Value"
+    )
+    new_value.pack(pady=10)
+
+    def save_update():
+
+        query = f"UPDATE Course SET {field.get()}=%s WHERE course_name=%s"
+
+        cursor.execute(
+            query,
+            (new_value.get(), old_name.get())
+        )
+
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Course Updated Successfully"
+        )
+
+    ctk.CTkButton(
+        update_win,
+        text="UPDATE",
+        width=200,
+        command=save_update
+    ).pack(pady=20)
+
+
+def delete_course():
+
+    delete_win = ctk.CTkToplevel(root)
+    delete_win.title("Delete Course")
+    delete_win.geometry("500x350")
+
+    ctk.CTkLabel(
+        delete_win,
+        text="🗑️ Delete Course",
+        font=("Segoe UI", 22, "bold")
+    ).pack(pady=20)
+
+    course_entry = ctk.CTkEntry(
+        delete_win,
+        width=300,
+        placeholder_text="Course Name"
+    )
+    course_entry.pack(pady=20)
+
+    def remove_data():
+
+        query = "DELETE FROM Course WHERE course_name=%s"
+
+        cursor.execute(
+            query,
+            (course_entry.get(),)
+        )
+
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Course Deleted Successfully"
+        )
+
+    ctk.CTkButton(
+        delete_win,
+        text="DELETE",
+        width=200,
+        fg_color="red",
+        command=remove_data
+    ).pack(pady=20)
+
+
+def open_course():
+
+    win = ctk.CTkToplevel(root)
+    win.title("Course Management")
+    win.geometry("700x500")
+
+    ctk.CTkLabel(
+        win,
+        text="📚 Course Management",
+        font=("Segoe UI", 25, "bold")
+    ).pack(pady=20)
+
+    ctk.CTkButton(
+        win,
+        text="Insert",
+        command=insert_course
+    ).pack(pady=10)
+
+    ctk.CTkButton(
+        win,
+        text="Show",
+        command=show_course
+    ).pack(pady=10)
+
+    ctk.CTkButton(
+        win,
+        text="Update",
+        command=update_course
+    ).pack(pady=10)
+
+    ctk.CTkButton(
+        win,
+        text="Delete",
+        command=delete_course
+    ).pack(pady=10)
+
+def insert_subject():
+
+    insert_win = ctk.CTkToplevel(root)
+    insert_win.title("Insert Subject")
+    insert_win.geometry("650x650")
+    insert_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        insert_win,
+        text="📖 INSERT SUBJECT",
+        font=("Segoe UI", 30, "bold"),
+        text_color="#00E5FF"
+    ).pack(pady=25)
+
+    sub_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Subject Name"
+    )
+    sub_entry.pack(pady=10)
+
+    credit_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Credits"
+    )
+    credit_entry.pack(pady=10)
+
+    semester_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Semester"
+    )
+    semester_entry.pack(pady=10)
+
+    course_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Course ID"
+    )
+    course_entry.pack(pady=10)
+
+    def save_data():
+
+        query = """
+        INSERT INTO Subject
+        (sub_name, credits, semester, course_id)
+        VALUES (%s,%s,%s,%s)
+        """
+
+        values = (
+            sub_entry.get(),
+            credit_entry.get(),
+            semester_entry.get(),
+            course_entry.get()
+        )
+
+        cursor.execute(query, values)
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Subject Added Successfully"
+        )
+
+    ctk.CTkButton(
+        insert_win,
+        text="💾 SAVE SUBJECT",
+        width=260,
+        height=55,
+        corner_radius=25,
+        fg_color="#00C853",
+        hover_color="#00E676",
+        font=("Segoe UI", 16, "bold"),
+        command=save_data
+    ).pack(pady=25)
+
+
+def show_subject():
+
+    show_win = ctk.CTkToplevel(root)
+    show_win.title("Show Subject")
+    show_win.geometry("900x600")
+    show_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        show_win,
+        text="📖 SUBJECT RECORDS",
+        font=("Segoe UI", 28, "bold"),
+        text_color="#00E5FF"
+    ).pack(pady=20)
+
+    textbox = ctk.CTkTextbox(
+        show_win,
+        width=820,
+        height=450,
+        corner_radius=20
+    )
+    textbox.pack(pady=10)
+
+    query = "SELECT * FROM Subject"
+
+    cursor.execute(query)
+
+    data = cursor.fetchall()
+
+    for row in data:
+        textbox.insert("end", str(row) + "\n")
+
+
+def update_subject():
+
+    update_win = ctk.CTkToplevel(root)
+    update_win.title("Update Subject")
+    update_win.geometry("650x600")
+    update_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        update_win,
+        text="✏️ UPDATE SUBJECT",
+        font=("Segoe UI", 30, "bold"),
+        text_color="#FFD54F"
+    ).pack(pady=25)
+
+    old_name = ctk.CTkEntry(
+        update_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Subject Name"
+    )
+    old_name.pack(pady=10)
+
+    field = ctk.CTkEntry(
+        update_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Field (sub_name, credits, semester, course_id)"
+    )
+    field.pack(pady=10)
+
+    new_value = ctk.CTkEntry(
+        update_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="New Value"
+    )
+    new_value.pack(pady=10)
+
+    def save_update():
+
+        query = f"UPDATE Subject SET {field.get()}=%s WHERE sub_name=%s"
+
+        cursor.execute(
+            query,
+            (new_value.get(), old_name.get())
+        )
+
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Subject Updated Successfully"
+        )
+
+    ctk.CTkButton(
+        update_win,
+        text="🚀 UPDATE SUBJECT",
+        width=260,
+        height=55,
+        corner_radius=25,
+        fg_color="#FF9800",
+        hover_color="#FFC107",
+        font=("Segoe UI", 16, "bold"),
+        command=save_update
+    ).pack(pady=25)
+
+
+def delete_subject():
+
+    delete_win = ctk.CTkToplevel(root)
+    delete_win.title("Delete Subject")
+    delete_win.geometry("500x350")
+
+    ctk.CTkLabel(
+        delete_win,
+        text="🗑️ Delete Subject",
+        font=("Segoe UI", 22, "bold")
+    ).pack(pady=20)
+
+    sub_entry = ctk.CTkEntry(
+        delete_win,
+        width=300,
+        placeholder_text="Subject Name"
+    )
+    sub_entry.pack(pady=20)
+
+    def remove_data():
+
+        query = "DELETE FROM Subject WHERE sub_name=%s"
+
+        cursor.execute(
+            query,
+            (sub_entry.get(),)
+        )
+
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Subject Deleted Successfully"
+        )
+
+    ctk.CTkButton(
+        delete_win,
+        text="DELETE",
+        width=200,
+        fg_color="red",
+        command=remove_data
+    ).pack(pady=20)
+
+
+def open_subject():
+
+    win = ctk.CTkToplevel(root)
+    win.title("Subject Management")
+    win.geometry("700x500")
+
+    ctk.CTkLabel(
+        win,
+        text="📖 Subject Management",
+        font=("Segoe UI", 25, "bold")
+    ).pack(pady=20)
+
+    ctk.CTkButton(win, text="Insert", command=insert_subject).pack(pady=10)
+    ctk.CTkButton(win, text="Show", command=show_subject).pack(pady=10)
+    ctk.CTkButton(win, text="Update", command=update_subject).pack(pady=10)
+    ctk.CTkButton(win, text="Delete", command=delete_subject).pack(pady=10)
+
+def insert_faculty():
+
+    insert_win = ctk.CTkToplevel(root)
+    insert_win.title("Insert Faculty")
+    insert_win.geometry("500x650")
+
+    ctk.CTkLabel(
+        insert_win,
+        text="👨‍🏫 Insert Faculty",
+        font=("Segoe UI", 22, "bold")
+    ).pack(pady=20)
+
+    faculty_entry = ctk.CTkEntry(
+        insert_win,
+        width=300,
+        placeholder_text="Faculty Name"
+    )
+    faculty_entry.pack(pady=10)
+
+    subject_id_entry = ctk.CTkEntry(
+        insert_win,
+        width=300,
+        placeholder_text="Subject ID"
+    )
+    subject_id_entry.pack(pady=10)
+
+    subject_name_entry = ctk.CTkEntry(
+        insert_win,
+        width=300,
+        placeholder_text="Subject Name"
+    )
+    subject_name_entry.pack(pady=10)
+
+    qualification_entry = ctk.CTkEntry(
+        insert_win,
+        width=300,
+        placeholder_text="Qualification"
+    )
+    qualification_entry.pack(pady=10)
+
+    experience_entry = ctk.CTkEntry(
+        insert_win,
+        width=300,
+        placeholder_text="Experience"
+    )
+    experience_entry.pack(pady=10)
+
+    salary_entry = ctk.CTkEntry(
+        insert_win,
+        width=300,
+        placeholder_text="Salary"
+    )
+    salary_entry.pack(pady=10)
+
+    subid_entry = ctk.CTkEntry(
+        insert_win,
+        width=300,
+        placeholder_text="Subject FK ID"
+    )
+    subid_entry.pack(pady=10)
+
+    def save_data():
+
+        query = """
+        INSERT INTO Faculty
+        (faculty_name, subject_id, subject_name, qualification, experince, salary, sub_id)
+        VALUES (%s,%s,%s,%s,%s,%s,%s)
+        """
+
+        values = (
+            faculty_entry.get(),
+            subject_id_entry.get(),
+            subject_name_entry.get(),
+            qualification_entry.get(),
+            experience_entry.get(),
+            salary_entry.get(),
+            subid_entry.get()
+        )
+
+        cursor.execute(query, values)
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Faculty Added Successfully"
+        )
+
+    ctk.CTkButton(
+        insert_win,
+        text="SAVE",
+        width=200,
+        command=save_data
+    ).pack(pady=20)
+
+
+def show_faculty():
+
+    show_win = ctk.CTkToplevel(root)
+    show_win.title("Show Faculty")
+    show_win.geometry("700x500")
+
+    textbox = ctk.CTkTextbox(
+        show_win,
+        width=650,
+        height=400
+    )
+    textbox.pack(pady=20)
+
+    query = "SELECT * FROM Faculty"
+
+    cursor.execute(query)
+
+    data = cursor.fetchall()
+
+    for row in data:
+        textbox.insert("end", str(row) + "\n")
+
+
+def update_faculty():
+
+    update_win = ctk.CTkToplevel(root)
+    update_win.title("Update Faculty")
+    update_win.geometry("500x500")
+
+    ctk.CTkLabel(
+        update_win,
+        text="✏️ Update Faculty",
+        font=("Segoe UI", 22, "bold")
+    ).pack(pady=20)
+
+    old_name = ctk.CTkEntry(
+        update_win,
+        width=300,
+        placeholder_text="Faculty Name"
+    )
+    old_name.pack(pady=10)
+
+    field = ctk.CTkEntry(
+        update_win,
+        width=300,
+        placeholder_text="Field Name"
+    )
+    field.pack(pady=10)
+
+    new_value = ctk.CTkEntry(
+        update_win,
+        width=300,
+        placeholder_text="New Value"
+    )
+    new_value.pack(pady=10)
+
+    def save_update():
+
+        query = f"UPDATE Faculty SET {field.get()}=%s WHERE faculty_name=%s"
+
+        cursor.execute(
+            query,
+            (new_value.get(), old_name.get())
+        )
+
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Faculty Updated Successfully"
+        )
+
+    ctk.CTkButton(
+        update_win,
+        text="UPDATE",
+        width=200,
+        command=save_update
+    ).pack(pady=20)
+
+
+def delete_faculty():
+
+    delete_win = ctk.CTkToplevel(root)
+    delete_win.title("Delete Faculty")
+    delete_win.geometry("500x350")
+
+    ctk.CTkLabel(
+        delete_win,
+        text="🗑️ Delete Faculty",
+        font=("Segoe UI", 22, "bold")
+    ).pack(pady=20)
+
+    faculty_entry = ctk.CTkEntry(
+        delete_win,
+        width=300,
+        placeholder_text="Faculty Name"
+    )
+    faculty_entry.pack(pady=20)
+
+    def remove_data():
+
+        query = "DELETE FROM Faculty WHERE faculty_name=%s"
+
+        cursor.execute(
+            query,
+            (faculty_entry.get(),)
+        )
+
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Faculty Deleted Successfully"
+        )
+
+    ctk.CTkButton(
+        delete_win,
+        text="DELETE",
+        width=200,
+        fg_color="red",
+        command=remove_data
+    ).pack(pady=20)
+
+
+def open_faculty():
+
+    win = ctk.CTkToplevel(root)
+    win.title("Faculty Management")
+    win.geometry("700x500")
+
+    ctk.CTkLabel(
+        win,
+        text="👨‍🏫 Faculty Management",
+        font=("Segoe UI", 25, "bold")
+    ).pack(pady=20)
+
+    ctk.CTkButton(win, text="Insert", command=insert_faculty).pack(pady=10)
+    ctk.CTkButton(win, text="Show", command=show_faculty).pack(pady=10)
+    ctk.CTkButton(win, text="Update", command=update_faculty).pack(pady=10)
+    ctk.CTkButton(win, text="Delete", command=delete_faculty).pack(pady=10)
+
+def insert_student():
+
+    insert_win = ctk.CTkToplevel(root)
+    insert_win.title("Insert Student")
+    insert_win.geometry("650x750")
+    insert_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        insert_win,
+        text="🎓 INSERT STUDENT",
+        font=("Segoe UI", 30, "bold"),
+        text_color="#00E5FF"
+    ).pack(pady=25)
+
+    name_entry = ctk.CTkEntry(insert_win,width=420,height=50,corner_radius=20,placeholder_text="Student Name")
+    name_entry.pack(pady=10)
+
+    gender_entry = ctk.CTkEntry(insert_win,width=420,height=50,corner_radius=20,placeholder_text="Gender")
+    gender_entry.pack(pady=10)
+
+    dob_entry = ctk.CTkEntry(insert_win,width=420,height=50,corner_radius=20,placeholder_text="DOB (YYYY-MM-DD)")
+    dob_entry.pack(pady=10)
+
+    mobile_entry = ctk.CTkEntry(insert_win,width=420,height=50,corner_radius=20,placeholder_text="Mobile Number")
+    mobile_entry.pack(pady=10)
+
+    email_entry = ctk.CTkEntry(insert_win,width=420,height=50,corner_radius=20,placeholder_text="Email")
+    email_entry.pack(pady=10)
+
+    semester_entry = ctk.CTkEntry(insert_win,width=420,height=50,corner_radius=20,placeholder_text="Semester")
+    semester_entry.pack(pady=10)
+
+    course_entry = ctk.CTkEntry(insert_win,width=420,height=50,corner_radius=20,placeholder_text="Course ID")
+    course_entry.pack(pady=10)
+
+    def save_data():
+
+        query = """
+        INSERT INTO Student
+        (stu_name, stu_gender, stu_DOB, stu_mo_no, stu_email, stu_semester, course_id)
+        VALUES (%s,%s,%s,%s,%s,%s,%s)
+        """
+
+        values = (
+            name_entry.get(),
+            gender_entry.get(),
+            dob_entry.get(),
+            mobile_entry.get(),
+            email_entry.get(),
+            semester_entry.get(),
+            course_entry.get()
+        )
+
+        cursor.execute(query, values)
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Student Added Successfully"
+        )
+
+    ctk.CTkButton(
+        insert_win,
+        text="💾 SAVE STUDENT",
+        width=260,
+        height=55,
+        corner_radius=25,
+        fg_color="#00C853",
+        hover_color="#00E676",
+        command=save_data
+    ).pack(pady=25)
+
+
+def show_student():
+
+    show_win = ctk.CTkToplevel(root)
+    show_win.title("Show Student")
+    show_win.geometry("1000x600")
+    show_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        show_win,
+        text="🎓 STUDENT RECORDS",
+        font=("Segoe UI", 28, "bold"),
+        text_color="#00E5FF"
+    ).pack(pady=20)
+
+    textbox = ctk.CTkTextbox(
+        show_win,
+        width=900,
+        height=450,
+        corner_radius=20
+    )
+    textbox.pack(pady=10)
+
+    query = "SELECT * FROM Student"
+
+    cursor.execute(query)
+
+    data = cursor.fetchall()
+
+    for row in data:
+        textbox.insert("end", str(row) + "\n")
+
+
+def update_student():
+
+    update_win = ctk.CTkToplevel(root)
+    update_win.title("Update Student")
+    update_win.geometry("650x600")
+    update_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        update_win,
+        text="✏️ UPDATE STUDENT",
+        font=("Segoe UI", 30, "bold"),
+        text_color="#FFD54F"
+    ).pack(pady=25)
+
+    old_name = ctk.CTkEntry(
+        update_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Student Name"
+    )
+    old_name.pack(pady=10)
+
+    field = ctk.CTkEntry(
+        update_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Field Name"
+    )
+    field.pack(pady=10)
+
+    new_value = ctk.CTkEntry(
+        update_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="New Value"
+    )
+    new_value.pack(pady=10)
+
+    def save_update():
+
+        query = f"UPDATE Student SET {field.get()}=%s WHERE stu_name=%s"
+
+        cursor.execute(
+            query,
+            (new_value.get(), old_name.get())
+        )
+
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Student Updated Successfully"
+        )
+
+    ctk.CTkButton(
+        update_win,
+        text="🚀 UPDATE STUDENT",
+        width=260,
+        height=55,
+        corner_radius=25,
+        fg_color="#FF9800",
+        hover_color="#FFC107",
+        command=save_update
+    ).pack(pady=25)
+
+
+def delete_student():
+
+    delete_win = ctk.CTkToplevel(root)
+    delete_win.title("Delete Student")
+    delete_win.geometry("550x400")
+    delete_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        delete_win,
+        text="🗑️ DELETE STUDENT",
+        font=("Segoe UI", 28, "bold"),
+        text_color="#FF5252"
+    ).pack(pady=25)
+
+    name_entry = ctk.CTkEntry(
+        delete_win,
+        width=350,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Student Name"
+    )
+    name_entry.pack(pady=20)
+
+    def remove_data():
+
+        query = "DELETE FROM Student WHERE stu_name=%s"
+
+        cursor.execute(
+            query,
+            (name_entry.get(),)
+        )
+
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Student Deleted Successfully"
+        )
+
+    ctk.CTkButton(
+        delete_win,
+        text="🗑️ DELETE STUDENT",
+        width=260,
+        height=55,
+        corner_radius=25,
+        fg_color="#EF4444",
+        hover_color="#DC2626",
+        command=remove_data
+    ).pack(pady=25)
+
+
+def open_student():
+
+    win = ctk.CTkToplevel(root)
+    win.title("Student Management")
+    win.geometry("700x500")
+
+    ctk.CTkLabel(
+        win,
+        text="🎓 Student Management",
+        font=("Segoe UI", 25, "bold")
+    ).pack(pady=20)
+
+    ctk.CTkButton(win, text="Insert", command=insert_student).pack(pady=10)
+    ctk.CTkButton(win, text="Show", command=show_student).pack(pady=10)
+    ctk.CTkButton(win, text="Update", command=update_student).pack(pady=10)
+    ctk.CTkButton(win, text="Delete", command=delete_student).pack(pady=10)
+
+def insert_attendance():
+
+    insert_win = ctk.CTkToplevel(root)
+    insert_win.title("Insert Attendance")
+    insert_win.geometry("650x500")
+    insert_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        insert_win,
+        text="📅 INSERT ATTENDANCE",
+        font=("Segoe UI", 30, "bold"),
+        text_color="#00E5FF"
+    ).pack(pady=25)
+
+    date_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Attendance Date (YYYY-MM-DD)"
+    )
+    date_entry.pack(pady=10)
+
+    stuid_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Student ID"
+    )
+    stuid_entry.pack(pady=10)
+
+    subid_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Subject ID"
+    )
+    subid_entry.pack(pady=10)
+
+    def save_data():
+
+        query = """
+        INSERT INTO Attendance
+        (Attendance_date, stu_id, sub_id)
+        VALUES (%s,%s,%s)
+        """
+
+        values = (
+            date_entry.get(),
+            stuid_entry.get(),
+            subid_entry.get()
+        )
+
+        cursor.execute(query, values)
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Attendance Added Successfully"
+        )
+
+    ctk.CTkButton(
+        insert_win,
+        text="💾 SAVE ATTENDANCE",
+        width=260,
+        height=55,
+        corner_radius=25,
+        fg_color="#00C853",
+        hover_color="#00E676",
+        command=save_data
+    ).pack(pady=25)
+
+
+def show_attendance():
+
+    show_win = ctk.CTkToplevel(root)
+    show_win.title("Show Attendance")
+    show_win.geometry("1000x600")
+    show_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        show_win,
+        text="📅 ATTENDANCE RECORDS",
+        font=("Segoe UI", 28, "bold"),
+        text_color="#00E5FF"
+    ).pack(pady=20)
+
+    textbox = ctk.CTkTextbox(
+        show_win,
+        width=900,
+        height=450,
+        corner_radius=20
+    )
+    textbox.pack(pady=10)
+
+    query = "SELECT * FROM Attendance"
+
+    cursor.execute(query)
+
+    data = cursor.fetchall()
+
+    for row in data:
+        textbox.insert("end", str(row) + "\n")
+
+
+def update_attendance():
+
+    update_win = ctk.CTkToplevel(root)
+    update_win.title("Update Attendance")
+    update_win.geometry("650x600")
+    update_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        update_win,
+        text="✏️ UPDATE ATTENDANCE",
+        font=("Segoe UI", 30, "bold"),
+        text_color="#FFD54F"
+    ).pack(pady=25)
+
+    old_date = ctk.CTkEntry(
+        update_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Old Attendance Date"
+    )
+    old_date.pack(pady=10)
+
+    field = ctk.CTkEntry(
+        update_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Field Name"
+    )
+    field.pack(pady=10)
+
+    new_value = ctk.CTkEntry(
+        update_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="New Value"
+    )
+    new_value.pack(pady=10)
+
+    def save_update():
+
+        query = f"UPDATE Attendance SET {field.get()}=%s WHERE Attendance_date=%s"
+
+        cursor.execute(
+            query,
+            (new_value.get(), old_date.get())
+        )
+
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Attendance Updated Successfully"
+        )
+
+    ctk.CTkButton(
+        update_win,
+        text="🚀 UPDATE ATTENDANCE",
+        width=260,
+        height=55,
+        corner_radius=25,
+        fg_color="#FF9800",
+        hover_color="#FFC107",
+        command=save_update
+    ).pack(pady=25)
+
+
+def delete_attendance():
+
+    delete_win = ctk.CTkToplevel(root)
+    delete_win.title("Delete Attendance")
+    delete_win.geometry("550x400")
+    delete_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        delete_win,
+        text="🗑️ DELETE ATTENDANCE",
+        font=("Segoe UI", 28, "bold"),
+        text_color="#FF5252"
+    ).pack(pady=25)
+
+    date_entry = ctk.CTkEntry(
+        delete_win,
+        width=350,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Attendance Date"
+    )
+    date_entry.pack(pady=20)
+
+    def remove_data():
+
+        query = "DELETE FROM Attendance WHERE Attendance_date=%s"
+
+        cursor.execute(
+            query,
+            (date_entry.get(),)
+        )
+
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Attendance Deleted Successfully"
+        )
+
+    ctk.CTkButton(
+        delete_win,
+        text="🗑️ DELETE ATTENDANCE",
+        width=260,
+        height=55,
+        corner_radius=25,
+        fg_color="#EF4444",
+        hover_color="#DC2626",
+        command=remove_data
+    ).pack(pady=25)
+
+
+def open_attendance():
+
+    win = ctk.CTkToplevel(root)
+    win.title("Attendance Management")
+    win.geometry("700x500")
+
+    ctk.CTkLabel(
+        win,
+        text="📅 Attendance Management",
+        font=("Segoe UI", 25, "bold")
+    ).pack(pady=20)
+
+    ctk.CTkButton(win, text="Insert", command=insert_attendance).pack(pady=10)
+    ctk.CTkButton(win, text="Show", command=show_attendance).pack(pady=10)
+    ctk.CTkButton(win, text="Update", command=update_attendance).pack(pady=10)
+    ctk.CTkButton(win, text="Delete", command=delete_attendance).pack(pady=10)
+
+def insert_exam():
+
+    insert_win = ctk.CTkToplevel(root)
+    insert_win.title("Insert Exam")
+    insert_win.geometry("650x550")
+    insert_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        insert_win,
+        text="📝 INSERT EXAM",
+        font=("Segoe UI", 30, "bold"),
+        text_color="#00E5FF"
+    ).pack(pady=25)
+
+    exam_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Exam Name"
+    )
+    exam_entry.pack(pady=10)
+
+    marks_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Total Marks"
+    )
+    marks_entry.pack(pady=10)
+
+    subid_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Subject ID"
+    )
+    subid_entry.pack(pady=10)
+
+    def save_data():
+
+        query = """
+        INSERT INTO Exam
+        (exam_name, totle_marks, sub_id)
+        VALUES (%s,%s,%s)
+        """
+
+        values = (
+            exam_entry.get(),
+            marks_entry.get(),
+            subid_entry.get()
+        )
+
+        cursor.execute(query, values)
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Exam Added Successfully"
+        )
+
+    ctk.CTkButton(
+        insert_win,
+        text="💾 SAVE EXAM",
+        width=260,
+        height=55,
+        corner_radius=25,
+        fg_color="#00C853",
+        hover_color="#00E676",
+        command=save_data
+    ).pack(pady=25)
+
+
+def show_exam():
+
+    show_win = ctk.CTkToplevel(root)
+    show_win.title("Show Exam")
+    show_win.geometry("1000x600")
+    show_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        show_win,
+        text="📝 EXAM RECORDS",
+        font=("Segoe UI", 28, "bold"),
+        text_color="#00E5FF"
+    ).pack(pady=20)
+
+    textbox = ctk.CTkTextbox(
+        show_win,
+        width=900,
+        height=450,
+        corner_radius=20
+    )
+    textbox.pack(pady=10)
+
+    query = "SELECT * FROM Exam"
+
+    cursor.execute(query)
+
+    data = cursor.fetchall()
+
+    for row in data:
+        textbox.insert("end", str(row) + "\n")
+
+
+def update_exam():
+
+    update_win = ctk.CTkToplevel(root)
+    update_win.title("Update Exam")
+    update_win.geometry("650x600")
+    update_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        update_win,
+        text="✏️ UPDATE EXAM",
+        font=("Segoe UI", 30, "bold"),
+        text_color="#FFD54F"
+    ).pack(pady=25)
+
+    old_name = ctk.CTkEntry(
+        update_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Exam Name"
+    )
+    old_name.pack(pady=10)
+
+    field = ctk.CTkEntry(
+        update_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Field Name"
+    )
+    field.pack(pady=10)
+
+    new_value = ctk.CTkEntry(
+        update_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="New Value"
+    )
+    new_value.pack(pady=10)
+
+    def save_update():
+
+        query = f"UPDATE Exam SET {field.get()}=%s WHERE exam_name=%s"
+
+        cursor.execute(
+            query,
+            (new_value.get(), old_name.get())
+        )
+
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Exam Updated Successfully"
+        )
+
+    ctk.CTkButton(
+        update_win,
+        text="🚀 UPDATE EXAM",
+        width=260,
+        height=55,
+        corner_radius=25,
+        fg_color="#FF9800",
+        hover_color="#FFC107",
+        command=save_update
+    ).pack(pady=25)
+
+
+def delete_exam():
+
+    delete_win = ctk.CTkToplevel(root)
+    delete_win.title("Delete Exam")
+    delete_win.geometry("550x400")
+    delete_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        delete_win,
+        text="🗑️ DELETE EXAM",
+        font=("Segoe UI", 28, "bold"),
+        text_color="#FF5252"
+    ).pack(pady=25)
+
+    exam_entry = ctk.CTkEntry(
+        delete_win,
+        width=350,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Exam Name"
+    )
+    exam_entry.pack(pady=20)
+
+    def remove_data():
+
+        query = "DELETE FROM Exam WHERE exam_name=%s"
+
+        cursor.execute(
+            query,
+            (exam_entry.get(),)
+        )
+
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Exam Deleted Successfully"
+        )
+
+    ctk.CTkButton(
+        delete_win,
+        text="🗑️ DELETE EXAM",
+        width=260,
+        height=55,
+        corner_radius=25,
+        fg_color="#EF4444",
+        hover_color="#DC2626",
+        command=remove_data
+    ).pack(pady=25)
+
+
+def open_exam():
+
+    win = ctk.CTkToplevel(root)
+    win.title("Exam Management")
+    win.geometry("700x500")
+
+    ctk.CTkLabel(
+        win,
+        text="📝 Exam Management",
+        font=("Segoe UI", 25, "bold")
+    ).pack(pady=20)
+
+    ctk.CTkButton(win, text="Insert", command=insert_exam).pack(pady=10)
+    ctk.CTkButton(win, text="Show", command=show_exam).pack(pady=10)
+    ctk.CTkButton(win, text="Update", command=update_exam).pack(pady=10)
+    ctk.CTkButton(win, text="Delete", command=delete_exam).pack(pady=10)
+
+def insert_result():
+
+    insert_win = ctk.CTkToplevel(root)
+    insert_win.title("Insert Result")
+    insert_win.geometry("650x600")
+    insert_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        insert_win,
+        text="📊 INSERT RESULT",
+        font=("Segoe UI", 30, "bold"),
+        text_color="#00E5FF"
+    ).pack(pady=25)
+
+    marks_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Marks"
+    )
+    marks_entry.pack(pady=10)
+
+    grade_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Grade"
+    )
+    grade_entry.pack(pady=10)
+
+    studid_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Student ID"
+    )
+    studid_entry.pack(pady=10)
+
+    examid_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Exam ID"
+    )
+    examid_entry.pack(pady=10)
+
+    def save_data():
+
+        query = """
+        INSERT INTO Result
+        (marks, grade, stud_id, exam_id)
+        VALUES (%s,%s,%s,%s)
+        """
+
+        values = (
+            marks_entry.get(),
+            grade_entry.get(),
+            studid_entry.get(),
+            examid_entry.get()
+        )
+
+        cursor.execute(query, values)
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Result Added Successfully"
+        )
+
+    ctk.CTkButton(
+        insert_win,
+        text="💾 SAVE RESULT",
+        width=260,
+        height=55,
+        corner_radius=25,
+        fg_color="#00C853",
+        hover_color="#00E676",
+        command=save_data
+    ).pack(pady=25)
+
+
+def show_result():
+
+    show_win = ctk.CTkToplevel(root)
+    show_win.title("Show Result")
+    show_win.geometry("1000x600")
+    show_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        show_win,
+        text="📊 RESULT RECORDS",
+        font=("Segoe UI", 28, "bold"),
+        text_color="#00E5FF"
+    ).pack(pady=20)
+
+    textbox = ctk.CTkTextbox(
+        show_win,
+        width=900,
+        height=450,
+        corner_radius=20
+    )
+    textbox.pack(pady=10)
+
+    query = "SELECT * FROM Result"
+
+    cursor.execute(query)
+
+    data = cursor.fetchall()
+
+    for row in data:
+        textbox.insert("end", str(row) + "\n")
+
+
+def update_result():
+
+    update_win = ctk.CTkToplevel(root)
+    update_win.title("Update Result")
+    update_win.geometry("650x600")
+    update_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        update_win,
+        text="✏️ UPDATE RESULT",
+        font=("Segoe UI", 30, "bold"),
+        text_color="#FFD54F"
+    ).pack(pady=25)
+
+    old_grade = ctk.CTkEntry(
+        update_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Grade"
+    )
+    old_grade.pack(pady=10)
+
+    field = ctk.CTkEntry(
+        update_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Field Name"
+    )
+    field.pack(pady=10)
+
+    new_value = ctk.CTkEntry(
+        update_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="New Value"
+    )
+    new_value.pack(pady=10)
+
+    def save_update():
+
+        query = f"UPDATE Result SET {field.get()}=%s WHERE grade=%s"
+
+        cursor.execute(
+            query,
+            (new_value.get(), old_grade.get())
+        )
+
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Result Updated Successfully"
+        )
+
+    ctk.CTkButton(
+        update_win,
+        text="🚀 UPDATE RESULT",
+        width=260,
+        height=55,
+        corner_radius=25,
+        fg_color="#FF9800",
+        hover_color="#FFC107",
+        command=save_update
+    ).pack(pady=25)
+
+
+def delete_result():
+
+    delete_win = ctk.CTkToplevel(root)
+    delete_win.title("Delete Result")
+    delete_win.geometry("550x400")
+    delete_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        delete_win,
+        text="🗑️ DELETE RESULT",
+        font=("Segoe UI", 28, "bold"),
+        text_color="#FF5252"
+    ).pack(pady=25)
+
+    grade_entry = ctk.CTkEntry(
+        delete_win,
+        width=350,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Grade"
+    )
+    grade_entry.pack(pady=20)
+
+    def remove_data():
+
+        query = "DELETE FROM Result WHERE grade=%s"
+
+        cursor.execute(
+            query,
+            (grade_entry.get(),)
+        )
+
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Result Deleted Successfully"
+        )
+
+    ctk.CTkButton(
+        delete_win,
+        text="🗑️ DELETE RESULT",
+        width=260,
+        height=55,
+        corner_radius=25,
+        fg_color="#EF4444",
+        hover_color="#DC2626",
+        command=remove_data
+    ).pack(pady=25)
+
+
+def open_result():
+
+    win = ctk.CTkToplevel(root)
+    win.title("Result Management")
+    win.geometry("700x500")
+
+    ctk.CTkLabel(
+        win,
+        text="📊 Result Management",
+        font=("Segoe UI", 25, "bold")
+    ).pack(pady=20)
+
+    ctk.CTkButton(win, text="Insert", command=insert_result).pack(pady=10)
+    ctk.CTkButton(win, text="Show", command=show_result).pack(pady=10)
+    ctk.CTkButton(win, text="Update", command=update_result).pack(pady=10)
+    ctk.CTkButton(win, text="Delete", command=delete_result).pack(pady=10)
+
+def insert_fees():
+
+    insert_win = ctk.CTkToplevel(root)
+    insert_win.title("Insert Fees")
+    insert_win.geometry("650x600")
+    insert_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        insert_win,
+        text="💰 INSERT FEES",
+        font=("Segoe UI", 30, "bold"),
+        text_color="#00E5FF"
+    ).pack(pady=25)
+
+    amount_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Fees Amount"
+    )
+    amount_entry.pack(pady=10)
+
+    date_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Payment Date (YYYY-MM-DD)"
+    )
+    date_entry.pack(pady=10)
+
+    status_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Payment Status"
+    )
+    status_entry.pack(pady=10)
+
+    student_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Student ID"
+    )
+    student_entry.pack(pady=10)
+
+    def save_data():
+
+        query = """
+        INSERT INTO Fees
+        (fees_amount, payment_date, payment_stuats, stud_id)
+        VALUES (%s,%s,%s,%s)
+        """
+
+        values = (
+            amount_entry.get(),
+            date_entry.get(),
+            status_entry.get(),
+            student_entry.get()
+        )
+
+        cursor.execute(query, values)
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Fees Added Successfully"
+        )
+
+    ctk.CTkButton(
+        insert_win,
+        text="💾 SAVE FEES",
+        width=260,
+        height=55,
+        corner_radius=25,
+        fg_color="#00C853",
+        hover_color="#00E676",
+        command=save_data
+    ).pack(pady=25)
+
+
+def show_fees():
+
+    show_win = ctk.CTkToplevel(root)
+    show_win.title("Show Fees")
+    show_win.geometry("1000x600")
+    show_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        show_win,
+        text="💰 FEES RECORDS",
+        font=("Segoe UI", 28, "bold"),
+        text_color="#00E5FF"
+    ).pack(pady=20)
+
+    textbox = ctk.CTkTextbox(
+        show_win,
+        width=900,
+        height=450,
+        corner_radius=20
+    )
+    textbox.pack(pady=10)
+
+    query = "SELECT * FROM Fees"
+
+    cursor.execute(query)
+
+    data = cursor.fetchall()
+
+    for row in data:
+        textbox.insert("end", str(row) + "\n")
+
+
+def update_fees():
+
+    update_win = ctk.CTkToplevel(root)
+    update_win.title("Update Fees")
+    update_win.geometry("650x600")
+    update_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        update_win,
+        text="✏️ UPDATE FEES",
+        font=("Segoe UI", 30, "bold"),
+        text_color="#FFD54F"
+    ).pack(pady=25)
+
+    old_date = ctk.CTkEntry(
+        update_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Payment Date"
+    )
+    old_date.pack(pady=10)
+
+    field = ctk.CTkEntry(
+        update_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Field Name"
+    )
+    field.pack(pady=10)
+
+    new_value = ctk.CTkEntry(
+        update_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="New Value"
+    )
+    new_value.pack(pady=10)
+
+    def save_update():
+
+        query = f"UPDATE Fees SET {field.get()}=%s WHERE payment_date=%s"
+
+        cursor.execute(
+            query,
+            (new_value.get(), old_date.get())
+        )
+
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Fees Updated Successfully"
+        )
+
+    ctk.CTkButton(
+        update_win,
+        text="🚀 UPDATE FEES",
+        width=260,
+        height=55,
+        corner_radius=25,
+        fg_color="#FF9800",
+        hover_color="#FFC107",
+        command=save_update
+    ).pack(pady=25)
+
+
+def delete_fees():
+
+    delete_win = ctk.CTkToplevel(root)
+    delete_win.title("Delete Fees")
+    delete_win.geometry("550x400")
+    delete_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        delete_win,
+        text="🗑️ DELETE FEES",
+        font=("Segoe UI", 28, "bold"),
+        text_color="#FF5252"
+    ).pack(pady=25)
+
+    status_entry = ctk.CTkEntry(
+        delete_win,
+        width=350,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Payment Status"
+    )
+    status_entry.pack(pady=20)
+
+    def remove_data():
+
+        query = "DELETE FROM Fees WHERE payment_stuats=%s"
+
+        cursor.execute(
+            query,
+            (status_entry.get(),)
+        )
+
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Fees Deleted Successfully"
+        )
+
+    ctk.CTkButton(
+        delete_win,
+        text="🗑️ DELETE FEES",
+        width=260,
+        height=55,
+        corner_radius=25,
+        fg_color="#EF4444",
+        hover_color="#DC2626",
+        command=remove_data
+    ).pack(pady=25)
+
+
+def open_fees():
+
+    win = ctk.CTkToplevel(root)
+    win.title("Fees Management")
+    win.geometry("700x500")
+
+    ctk.CTkLabel(
+        win,
+        text="💰 Fees Management",
+        font=("Segoe UI", 25, "bold")
+    ).pack(pady=20)
+
+    ctk.CTkButton(win, text="Insert", command=insert_fees).pack(pady=10)
+    ctk.CTkButton(win, text="Show", command=show_fees).pack(pady=10)
+    ctk.CTkButton(win, text="Update", command=update_fees).pack(pady=10)
+    ctk.CTkButton(win, text="Delete", command=delete_fees).pack(pady=10)
+
+def insert_library():
+
+    insert_win = ctk.CTkToplevel(root)
+    insert_win.title("Insert Library")
+    insert_win.geometry("650x550")
+    insert_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        insert_win,
+        text="📚 INSERT LIBRARY",
+        font=("Segoe UI", 30, "bold"),
+        text_color="#00E5FF"
+    ).pack(pady=25)
+
+    library_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Library Name"
+    )
+    library_entry.pack(pady=10)
+
+    librarian_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Librarian Name"
+    )
+    librarian_entry.pack(pady=10)
+
+    college_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="College ID"
+    )
+    college_entry.pack(pady=10)
+
+    def save_data():
+
+        query = """
+        INSERT INTO Library
+        (libary_name, librarian_name, collage_id)
+        VALUES (%s,%s,%s)
+        """
+
+        values = (
+            library_entry.get(),
+            librarian_entry.get(),
+            college_entry.get()
+        )
+
+        cursor.execute(query, values)
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Library Added Successfully"
+        )
+
+    ctk.CTkButton(
+        insert_win,
+        text="💾 SAVE LIBRARY",
+        width=260,
+        height=55,
+        corner_radius=25,
+        fg_color="#00C853",
+        hover_color="#00E676",
+        command=save_data
+    ).pack(pady=25)
+
+
+def show_library():
+
+    show_win = ctk.CTkToplevel(root)
+    show_win.title("Show Library")
+    show_win.geometry("1000x600")
+    show_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        show_win,
+        text="📚 LIBRARY RECORDS",
+        font=("Segoe UI", 28, "bold"),
+        text_color="#00E5FF"
+    ).pack(pady=20)
+
+    textbox = ctk.CTkTextbox(
+        show_win,
+        width=900,
+        height=450,
+        corner_radius=20
+    )
+    textbox.pack(pady=10)
+
+    query = "SELECT * FROM Library"
+
+    cursor.execute(query)
+
+    data = cursor.fetchall()
+
+    for row in data:
+        textbox.insert("end", str(row) + "\n")
+
+
+def update_library():
+
+    update_win = ctk.CTkToplevel(root)
+    update_win.title("Update Library")
+    update_win.geometry("650x600")
+    update_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        update_win,
+        text="✏️ UPDATE LIBRARY",
+        font=("Segoe UI", 30, "bold"),
+        text_color="#FFD54F"
+    ).pack(pady=25)
+
+    old_name = ctk.CTkEntry(
+        update_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Library Name"
+    )
+    old_name.pack(pady=10)
+
+    field = ctk.CTkEntry(
+        update_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Field Name"
+    )
+    field.pack(pady=10)
+
+    new_value = ctk.CTkEntry(
+        update_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="New Value"
+    )
+    new_value.pack(pady=10)
+
+    def save_update():
+
+        query = f"UPDATE Library SET {field.get()}=%s WHERE libary_name=%s"
+
+        cursor.execute(
+            query,
+            (new_value.get(), old_name.get())
+        )
+
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Library Updated Successfully"
+        )
+
+    ctk.CTkButton(
+        update_win,
+        text="🚀 UPDATE LIBRARY",
+        width=260,
+        height=55,
+        corner_radius=25,
+        fg_color="#FF9800",
+        hover_color="#FFC107",
+        command=save_update
+    ).pack(pady=25)
+
+
+def delete_library():
+
+    delete_win = ctk.CTkToplevel(root)
+    delete_win.title("Delete Library")
+    delete_win.geometry("550x400")
+    delete_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        delete_win,
+        text="🗑️ DELETE LIBRARY",
+        font=("Segoe UI", 28, "bold"),
+        text_color="#FF5252"
+    ).pack(pady=25)
+
+    library_entry = ctk.CTkEntry(
+        delete_win,
+        width=350,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Library Name"
+    )
+    library_entry.pack(pady=20)
+
+    def remove_data():
+
+        query = "DELETE FROM Library WHERE libary_name=%s"
+
+        cursor.execute(
+            query,
+            (library_entry.get(),)
+        )
+
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Library Deleted Successfully"
+        )
+
+    ctk.CTkButton(
+        delete_win,
+        text="🗑️ DELETE LIBRARY",
+        width=260,
+        height=55,
+        corner_radius=25,
+        fg_color="#EF4444",
+        hover_color="#DC2626",
+        command=remove_data
+    ).pack(pady=25)
+
+
+def open_library():
+
+    win = ctk.CTkToplevel(root)
+    win.title("Library Management")
+    win.geometry("700x500")
+
+    ctk.CTkLabel(
+        win,
+        text="📚 Library Management",
+        font=("Segoe UI", 25, "bold")
+    ).pack(pady=20)
+
+    ctk.CTkButton(win, text="Insert", command=insert_library).pack(pady=10)
+    ctk.CTkButton(win, text="Show", command=show_library).pack(pady=10)
+    ctk.CTkButton(win, text="Update", command=update_library).pack(pady=10)
+    ctk.CTkButton(win, text="Delete", command=delete_library).pack(pady=10)
+
+def insert_book():
+
+    insert_win = ctk.CTkToplevel(root)
+    insert_win.title("Insert Book")
+    insert_win.geometry("650x600")
+    insert_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        insert_win,
+        text="📕 INSERT BOOK",
+        font=("Segoe UI", 30, "bold"),
+        text_color="#00E5FF"
+    ).pack(pady=25)
+
+    book_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Book Name"
+    )
+    book_entry.pack(pady=10)
+
+    author_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Author Name"
+    )
+    author_entry.pack(pady=10)
+
+    price_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Price"
+    )
+    price_entry.pack(pady=10)
+
+    library_entry = ctk.CTkEntry(
+        insert_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Library ID"
+    )
+    library_entry.pack(pady=10)
+
+    def save_data():
+
+        query = """
+        INSERT INTO Book
+        (book_name, author, price, libary_id)
+        VALUES (%s,%s,%s,%s)
+        """
+
+        values = (
+            book_entry.get(),
+            author_entry.get(),
+            price_entry.get(),
+            library_entry.get()
+        )
+
+        cursor.execute(query, values)
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Book Added Successfully"
+        )
+
+    ctk.CTkButton(
+        insert_win,
+        text="💾 SAVE BOOK",
+        width=260,
+        height=55,
+        corner_radius=25,
+        fg_color="#00C853",
+        hover_color="#00E676",
+        command=save_data
+    ).pack(pady=25)
+
+
+def show_book():
+
+    show_win = ctk.CTkToplevel(root)
+    show_win.title("Show Book")
+    show_win.geometry("1000x600")
+    show_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        show_win,
+        text="📕 BOOK RECORDS",
+        font=("Segoe UI", 28, "bold"),
+        text_color="#00E5FF"
+    ).pack(pady=20)
+
+    textbox = ctk.CTkTextbox(
+        show_win,
+        width=900,
+        height=450,
+        corner_radius=20
+    )
+    textbox.pack(pady=10)
+
+    query = "SELECT * FROM Book"
+
+    cursor.execute(query)
+
+    data = cursor.fetchall()
+
+    for row in data:
+        textbox.insert("end", str(row) + "\n")
+
+
+def update_book():
+
+    update_win = ctk.CTkToplevel(root)
+    update_win.title("Update Book")
+    update_win.geometry("650x600")
+    update_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        update_win,
+        text="✏️ UPDATE BOOK",
+        font=("Segoe UI", 30, "bold"),
+        text_color="#FFD54F"
+    ).pack(pady=25)
+
+    old_name = ctk.CTkEntry(
+        update_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Book Name"
+    )
+    old_name.pack(pady=10)
+
+    field = ctk.CTkEntry(
+        update_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Field Name"
+    )
+    field.pack(pady=10)
+
+    new_value = ctk.CTkEntry(
+        update_win,
+        width=420,
+        height=50,
+        corner_radius=20,
+        placeholder_text="New Value"
+    )
+    new_value.pack(pady=10)
+
+    def save_update():
+
+        query = f"UPDATE Book SET {field.get()}=%s WHERE book_name=%s"
+
+        cursor.execute(
+            query,
+            (new_value.get(), old_name.get())
+        )
+
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Book Updated Successfully"
+        )
+
+    ctk.CTkButton(
+        update_win,
+        text="🚀 UPDATE BOOK",
+        width=260,
+        height=55,
+        corner_radius=25,
+        fg_color="#FF9800",
+        hover_color="#FFC107",
+        command=save_update
+    ).pack(pady=25)
+
+
+def delete_book():
+
+    delete_win = ctk.CTkToplevel(root)
+    delete_win.title("Delete Book")
+    delete_win.geometry("550x400")
+    delete_win.configure(fg_color="#111827")
+
+    ctk.CTkLabel(
+        delete_win,
+        text="🗑️ DELETE BOOK",
+        font=("Segoe UI", 28, "bold"),
+        text_color="#FF5252"
+    ).pack(pady=25)
+
+    book_entry = ctk.CTkEntry(
+        delete_win,
+        width=350,
+        height=50,
+        corner_radius=20,
+        placeholder_text="Book Name"
+    )
+    book_entry.pack(pady=20)
+
+    def remove_data():
+
+        query = "DELETE FROM Book WHERE book_name=%s"
+
+        cursor.execute(
+            query,
+            (book_entry.get(),)
+        )
+
+        con.commit()
+
+        messagebox.showinfo(
+            "Success",
+            "Book Deleted Successfully"
+        )
+
+    ctk.CTkButton(
+        delete_win,
+        text="🗑️ DELETE BOOK",
+        width=260,
+        height=55,
+        corner_radius=25,
+        fg_color="#EF4444",
+        hover_color="#DC2626",
+        command=remove_data
+    ).pack(pady=25)
+
+
+def open_book():
+
+    win = ctk.CTkToplevel(root)
+    win.title("Book Management")
+    win.geometry("700x500")
+
+    ctk.CTkLabel(
+        win,
+        text="📕 Book Management",
+        font=("Segoe UI", 25, "bold")
+    ).pack(pady=20)
+
+    ctk.CTkButton(win, text="Insert", command=insert_book).pack(pady=10)
+    ctk.CTkButton(win, text="Show", command=show_book).pack(pady=10)
+    ctk.CTkButton(win, text="Update", command=update_book).pack(pady=10)
+    ctk.CTkButton(win, text="Delete", command=delete_book).pack(pady=10)
+
+
+
+# Hover Animation
+def enter(e):
+    e.widget.configure(
+        width=215,
+        height=95,
+        fg_color="#1F2937",
+        border_width=3,
+        border_color="#00E5FF",
+        text_color="#00E5FF"
+    )
+
+def leave(e):
+    e.widget.configure(
+        width=200,
+        height=90,
+        fg_color="#111827",
+        border_width=2,
+        border_color="#374151",
+        text_color="white"
+    )
+
+
+# Main Frame
+main_frame = ctk.CTkFrame(
+    root,
+    fg_color="#111827",
+    corner_radius=40,
+    border_width=2,
+    border_color="#334155"
+)
+
+main_frame.place(
+    relx=0.5,
+    rely=0.5,
+    anchor="center",
+    relwidth=0.92,
+    relheight=0.92
+)
+
+# Title
+title = ctk.CTkLabel(
+    main_frame,
+    text="🎓 COLLEGE MANAGEMENT SYSTEM",
+    font=("Segoe UI", 34, "bold"),
+    text_color="#00E5FF"
+)
+
+title.pack(pady=(20, 5))
+
+subtitle = ctk.CTkLabel(
+    main_frame,
+    text="Student • Faculty • Course • Subject • Exam • Library",
+    font=("Segoe UI", 16),
+    text_color="#94A3B8"
+)
+subtitle.pack(pady=(0, 20))
+
+# Button Frame
+button_frame = ctk.CTkFrame(
+    main_frame,
+    fg_color="transparent"
+)
+button_frame.pack(expand=True)
+
+buttons = [
+    ("🏫 College", open_college),
+    ("🏢 Department", open_department),
+    ("📚 Course", open_course),
+    ("📖 Subject", open_subject),
+    ("👨‍🏫 Faculty", open_faculty),
+    ("🎓 Student", open_student),
+    ("📅 Attendance", open_attendance),
+    ("📝 Exam", open_exam),
+    ("📊 Result", open_result),
+    ("💰 Fees", open_fees),
+    ("📚 Library", open_library),
+    ("📕 Book", open_book)
+]
+
+row = 0
+col = 0
+
+for text, cmd in buttons:
+
+    btn = ctk.CTkButton(
+        button_frame,
+        text=text,
+        width=200,
+        height=90,
+        corner_radius=35,
+
+        fg_color="#111827",
+        hover_color="#1F2937",
+
+        border_width=2,
+        border_color="#374151",
+
+        text_color="white",
+
+        font=("Segoe UI", 16, "bold"),
+        command=cmd
+    )
+
+    btn.grid(row=row, column=col, padx=15, pady=15)
+
+    btn.bind("<Enter>", enter)
+    btn.bind("<Leave>", leave)
+
+    col += 1
+
+    if col == 3:
+        col = 0
+        row += 1
+
+# Exit Button
+exit_btn = ctk.CTkButton(
+    main_frame,
+    text="❌ EXIT",
+    width=350,
+    height=80,
+    corner_radius=40,
+    fg_color="#EF4444",
+    hover_color="#DC2626",
+    border_width=2,
+    border_color="#FCA5A5",
+    font=("Segoe UI", 20, "bold"),
+    command=root.destroy
+)
+
+exit_btn.pack(pady=25)
+
+root.mainloop()
